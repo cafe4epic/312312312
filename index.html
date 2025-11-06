@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Life in the Past and Now</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slides-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            width: 100%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* Portada */
+        .cover {
+            background: linear-gradient(rgba(26, 42, 108, 0.9), rgba(178, 31, 31, 0.9)), url('https://i.pinimg.com/736x/4c/d9/1a/4cd91a1e9ead6191ebabd39fb28ccf3e.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .cover-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .cover-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            max-width: 800px;
+        }
+
+        .cover-info {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 25px 50px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin: 30px 0;
+        }
+
+        .students {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .course {
+            font-size: 1.3rem;
+            font-weight: 300;
+        }
+
+        /* Diapositivas de contenido */
+        .slide-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1a2a6c;
+        }
+
+        .slide-title {
+            color: #1a2a6c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .slide-subtitle {
+            color: #b21f1f;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .text-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .image-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+
+        .info-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #1a2a6c;
+        }
+
+        .info-card h3 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .info-card p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .dual-column {
+            display: flex;
+            gap: 30px;
+            height: 100%;
+        }
+
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 3px solid #1a2a6c;
+            color: white;
+        }
+
+        .profile-info h4 {
+            color: #1a2a6c;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .profile-info p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .common-interests {
+            background-color: rgba(253, 187, 45, 0.15);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px dashed #fdbb2d;
+        }
+
+        .common-interests h3 {
+            color: #b21f1f;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.6rem;
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .interest-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #1a2a6c;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #b21f1f;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .comparison-container {
+            display: flex;
+            gap: 30px;
+            height: 100%;
+        }
+
+        .person-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .person-header {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            .content {
+                flex-direction: column;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .cover-title {
+                font-size: 2.5rem;
+            }
+            
+            .cover-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .dual-column {
+                flex-direction: column;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+            }
+            
+            .timeline-marker {
+                left: 20px;
+            }
+            
+            .timeline-content {
+                margin-left: 40px;
+            }
+            
+            .comparison-container {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                padding: 0;
+            }
+            
+            .presentation-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .slide {
+                border-bottom: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slides-container">
+            <!-- Portada -->
+            <div class="slide cover">
+                <h1 class="cover-title">Your Life in the Past and Now</h1>
+                <p class="cover-subtitle">A Journey Through Personal Growth and Friendship</p>
+                
+                <div class="cover-info">
+                    <div class="students">Juan Diego Martinez Guevara & Daniel Felipe Mejía Gómez</div>
+                    <div class="course">UDES English: Level 3 - Evolve 2A</div>
+                </div>
+            </div>
+
+            <!-- Introducción -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Introduction</h2>
+                    <p class="slide-subtitle">Getting to Know Each Other</p>
+                </div>
+                <div class="content">
+                    <div class="text-content">
+                        <div class="info-card">
+                            <h3>About Our Presentation</h3>
+                            <p>We will explore our personal journeys, comparing our past experiences with our current lives. Discover how we've evolved while maintaining our core values and interests.</p>
+                        </div>
+                        
+                        <div class="dual-column">
+                            <div class="column">
+                                <div class="profile">
+                                    <div class="profile-img">
+                                        <i class="fas fa-user" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Juan Diego Martinez</h4>
+                                        <p>18 years old, from Cúcuta</p>
+                                        <p><strong>Creative & Responsible</strong></p>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <h3>Juan's Focus</h3>
+                                    <p>Currently studying at UDES University, enjoys English, working out, and spending time with close friends.</p>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="profile">
+                                    <div class="profile-img">
+                                        <i class="fas fa-user" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h4>Felipe Mejía</h4>
+                                        <p>17 years old, from Cúcuta</p>
+                                        <p><strong>Friendly & Active</strong></p>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <h3>Felipe's Focus</h3>
+                                    <p>Studies at UDES University, passionate about English, gym training, and action movies.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <div class="image-placeholder">
+                            <i class="fas fa-handshake" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Childhood -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Childhood Memories</h2>
+                    <p class="slide-subtitle">Early Years and Formative Experiences</p>
+                </div>
+                <div class="content">
+                    <div class="text-content">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <h3>Felipe's Childhood</h3>
+                                    <p>Very active child who loved outdoor activities. Enjoyed playing soccer in the street and riding his bicycle with neighborhood friends.</p>
+                                    <p>His energetic and outgoing personality was evident from an early age through his preference for physical activities.</p>
+                                </div>
+                                <div class="timeline-marker"></div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <h3>Juan Diego's Childhood</h3>
+                                    <p>Displayed creativity from childhood, enjoying drawing and building toys. Loved watching adventure cartoons that fueled his imagination.</p>
+                                    <p>His early interests demonstrated a thoughtful and creative approach to play and learning.</p>
+                                </div>
+                                <div class="timeline-marker"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <div class="image-placeholder">
+                            <i class="fas fa-child" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teenage Years -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Teenage Years</h2>
+                    <p class="slide-subtitle">Development and Important Moments</p>
+                </div>
+                <div class="content">
+                    <div class="text-content">
+                        <div class="comparison-container">
+                            <div class="person-column">
+                                <div class="person-header">
+                                    <h3>Felipe's Adolescence</h3>
+                                </div>
+                                <div class="info-card">
+                                    <p>Trained seriously in soccer and played in a local league. His team won a city tournament, which was a significant achievement.</p>
+                                </div>
+                                <div class="info-card">
+                                    <p>Developed new interests including rock music and socializing with friends on weekends, expanding his social circle.</p>
+                                </div>
+                            </div>
+                            <div class="person-column">
+                                <div class="person-header">
+                                    <h3>Juan Diego's Adolescence</h3>
+                                </div>
+                                <div class="info-card">
+                                    <p>Enjoyed playing basketball with friends and spending time at the park. Won an art contest in high school, boosting his confidence.</p>
+                                </div>
+                                <div class="info-card">
+                                    <p>This validation of his artistic talent encouraged him to continue developing his creative skills and shaped his self-perception.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <div class="image-placeholder">
+                            <i class="fas fa-basketball-ball" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Present Life -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Present Life</h2>
+                    <p class="slide-subtitle">Who We Are Today</p>
+                </div>
+                <div class="content">
+                    <div class="text-content">
+                        <div class="comparison-container">
+                            <div class="person-column">
+                                <div class="person-header">
+                                    <h3>Felipe Today</h3>
+                                </div>
+                                <div class="info-card">
+                                    <p>Studies at UDES University and maintains his active lifestyle through regular gym sessions.</p>
+                                </div>
+                                <div class="info-card">
+                                    <p>Enjoys learning English, watching action movies, and is focused on self-improvement and expanding his knowledge.</p>
+                                </div>
+                            </div>
+                            <div class="person-column">
+                                <div class="person-header">
+                                    <h3>Juan Diego Today</h3>
+                                </div>
+                                <div class="info-card">
+                                    <p>Also studies at UDES University and continues to value creativity and responsibility in his approach to life.</p>
+                                </div>
+                                <div class="info-card">
+                                    <p>Enjoys English studies, working out, and spending quality time with close friends while maintaining discipline toward his goals.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user-graduate" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Interests -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Common Interests</h2>
+                    <p class="slide-subtitle">Shared Passions and Future Goals</p>
+                </div>
+                <div class="content">
+                    <div class="text-content">
+                        <div class="info-card">
+                            <h3>Our Shared Journey</h3>
+                            <p>Despite different childhood experiences, we discovered many common interests that form the foundation of our friendship.</p>
+                        </div>
+                        
+                        <div class="common-interests">
+                            <h3>Shared Interests & Activities</h3>
+                            <div class="interests-grid">
+                                <div class="interest-item">Sports & Fitness</div>
+                                <div class="interest-item">Watching Movies</div>
+                                <div class="interest-item">Music</div>
+                                <div class="interest-item">Friends</div>
+                                <div class="interest-item">Outdoor Activities</div>
+                                <div class="interest-item">Learning English</div>
+                                <div class="interest-item">Technology</div>
+                                <div class="interest-item">New Cultures</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3>Future Aspirations</h3>
+                            <p>We share goals of completing university studies, improving English, and potentially traveling abroad. We support each other in academic and personal development.</p>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <div class="image-placeholder">
+                            <i class="fas fa-hands-helping" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusión -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Conclusion</h2>
+                    <p class="slide-subtitle">Reflections on Our Journey</p>
+                </div>
+                <div class="content">
+                    <div class="text-content">
+                        <div class="info-card">
+                            <h3>Personal Growth and Friendship</h3>
+                            <p>Our journey demonstrates how personal interests evolve while maintaining core elements of our personalities. Felipe's active nature continues in his fitness dedication, while Juan Diego's creativity remains fundamental to his approach to life.</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            <h3>Looking Forward</h3>
+                            <p>As we continue at UDES University, we remain focused on academic success, personal development, and strengthening our English skills. Our shared experiences and mutual support will help us navigate future challenges and opportunities.</p>
+                        </div>
+                        
+                        <div class="common-interests">
+                            <h3>Thank You!</h3>
+                            <p>We appreciate your attention and welcome any questions about our presentation.</p>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <div class="image-placeholder">
+                            <i class="fas fa-graduation-cap" style="font-size: 5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
